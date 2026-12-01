@@ -25,3 +25,18 @@ Key Problems Solved:
 * **Engine-Level Integrity:** Applied explicit `CHECK` constraints to guarantee stock cannot drop below zero.
 * **Audit Trail Strategy:** Built an immutable `Inventory_Logs` table capturing transaction types, timestamps, user IDs, and quantity shifts to eradicate phantom inventory.
 * **Seeding Strategy:** Created `database/seed.sql` representing regional distribution hubs with contrasting stock levels to test dynamic automated reorder calculations.
+
+## Phase 4: Verification & Portfolio Presentation
+* **Objective:** Execute end-to-end validation of the database schema, business logic thresholds, and engine constraints, then package the repository as a complete Systems Analysis portfolio showcase.
+* **Testing & Verification Execution:**
+  * **Environment Strategy:** Executed the SQL DDL (`schema.sql`), mock data (`seed.sql`), and test suite (`verification_tests.sql`) using Python's built-in `sqlite3` engine to verify cross-platform portability without server overhead. Excluded local binary `.db` artifacts via `.gitignore` to keep the repository clean.
+  * **FR-108 Verification (Automated Reorder Logic):** Confirmed that the dynamic threshold query accurately flags items at or below safe operating limits—specifically flagging `ELEC-PHN-IP15P` at *Gauteng Central Hub* (Current: `3` vs. Threshold: `22`) and `ELEC-LAP-MBP14` at *Tshwane North Depot* (Current: `0` vs. Threshold: `15`).
+  * **FR-102 Verification (Global Aggregation):** Validated multi-warehouse `SUM()` and `GROUP BY` joins across the `Stock_Levels` bridge table, confirming accurate global inventory rollups for the Logistics Manager view.
+  * **NFR-202 Verification (Engine-Level Data Integrity):** Intentionally attempted an invalid update (`Quantity = -5`) against `Stock_Levels`. Confirmed the database engine aborted the transaction with `IntegrityError: CHECK constraint failed: chk_non_negative_stock`, proving data integrity holds independently of application-layer code.
+* **Git Governance & Release:**
+  * Merged `feat/phase4-presentation` into `dev` via Pull Request with complete test documentation.
+  * Packaged `README.md` with architectural summaries, formulas, and repository navigation.
+  * Executed final release merge from `dev` into the protected `main` branch.
+
+### Final Project Sign-Off
+All four SDLC phases—Requirements Analysis, 3NF Architecture Modeling, SQL Implementation, and System Verification—are complete, tested, and documented. The system satisfies all functional and non-functional specifications defined in Phase 1.
